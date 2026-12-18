@@ -1,0 +1,158 @@
+def Review.classification :
+  Sort 0 :=
+  And
+    (forall (P : Type 0) [inst._@.Classification.932672228._hygCtx._hyg.11 : PartialOrder P]
+      [inst._@.Classification.932672228._hygCtx._hyg.14 : Fintype P]
+      [inst._@.Classification.932672228._hygCtx._hyg.17 : BoundedOrder P]
+      [inst._@.Classification.932672228._hygCtx._hyg.20 : Nontrivial P] (rank : P → Nat),
+    (forall (x y : P), CovBy x y → Eq (rank y) (HAdd.hAdd (rank x) (OfNat.ofNat 1))) → (forall (r : Nat),
+    LE.le (OfNat.ofNat 2) r → Iff (Review.RatioOne rank r)
+      (LocalFlags.Tests (fun (x : P) => Nat.cast (rank x)) r)))
+    (forall (Q : Type 0) [inst._@.Classification.932672228._hygCtx._hyg.92 : PartialOrder Q]
+      [inst._@.Classification.932672228._hygCtx._hyg.95 : Fintype Q]
+      [inst._@.Classification.932672228._hygCtx._hyg.98 : Nonempty Q] (r : Nat),
+    LE.le (OfNat.ofNat 2) r → Iff (Review.RatioOne Tasks.taskRank r) (Tasks.Chains Q))
+
+def Review.RatioOne :
+  forall {P : Type 0} [inst._@.PowerCriterion.1985609403._hygCtx._hyg.3 : PartialOrder P]
+    [inst._@.PowerCriterion.1985609403._hygCtx._hyg.6 : Fintype P],
+  (P → Nat) → Nat → Sort 0 :=
+  fun {P : Type 0} [inst._@.PowerCriterion.1985609403._hygCtx._hyg.3 : PartialOrder P]
+    [inst._@.PowerCriterion.1985609403._hygCtx._hyg.6 : Fintype P] (rank : P → Nat) (r : Nat) =>
+  forall (ε : Real),
+  LT.lt (OfNat.ofNat 0) ε → Exists
+    (fun (N : Nat) =>
+    forall (X : Type 0) [inst._@.PowerCriterion.1985609403._hygCtx._hyg.52 : Fintype X],
+    LE.le N (Fintype.card X) → And (LT.lt (OfNat.ofNat 0) (Tickets.Deck.Space.peak rank r X))
+      (And (LE.le (Nat.cast (Tickets.Deck.Space.peak rank r X)) (Nat.cast (History.minimum r (X → P))))
+        (LE.le (Nat.cast (History.minimum r (X → P)))
+          (HMul.hMul (HAdd.hAdd (OfNat.ofNat 1) ε) (Nat.cast (Tickets.Deck.Space.peak rank r X))))))
+
+def LocalFlags.Tests :
+  forall {P : Type 0} [inst._@.Criterion.1441663541._hygCtx._hyg.3 : PartialOrder P]
+    [inst._@.Criterion.1441663541._hygCtx._hyg.6 : Fintype P]
+    [inst._@.Criterion.1441663541._hygCtx._hyg.12 : BoundedOrder P],
+  (P → Real) → Nat → Sort 0 :=
+  fun {P : Type 0} [inst._@.Criterion.1441663541._hygCtx._hyg.3 : PartialOrder P]
+    [inst._@.Criterion.1441663541._hygCtx._hyg.6 : Fintype P]
+    [inst._@.Criterion.1441663541._hygCtx._hyg.12 : BoundedOrder P] (ρ : P → Real) (r : Nat) =>
+  And (forall (b : P), LocalFlags.Pass ρ Bot.bot b)
+    (And (forall (a : P), LocalFlags.Pass ρ a Top.top)
+      (LE.le (OfNat.ofNat 3) r → (forall (a b : P), LE.le a b → LocalFlags.Pass ρ a b)))
+
+def LocalFlags.Pass :
+  forall {P : Type 0} [inst._@.LocalFlags.650958812._hygCtx._hyg.3 : PartialOrder P]
+    [inst._@.LocalFlags.650958812._hygCtx._hyg.12 : Fintype P],
+  (P → Real) → P → P → Sort 0 :=
+  fun {P : Type 0} [inst._@.LocalFlags.650958812._hygCtx._hyg.3 : PartialOrder P]
+    [inst._@.LocalFlags.650958812._hygCtx._hyg.12 : Fintype P] (ρ : P → Real) (a b : P) =>
+  IntervalLaw.Flow (fun (p : LocalFlags.Arc a b) => Prod.fst (Subtype.val p))
+    (fun (p : LocalFlags.Arc a b) => Prod.snd (Subtype.val p))
+    (fun (x : Set.Elem (Set.Icc a b)) =>
+    HSub.hSub (HAdd.hAdd (ρ a) (ρ b)) (HMul.hMul (OfNat.ofNat 2) (ρ (Subtype.val x))))
+
+def IntervalLaw.Flow.{u v} :
+  forall {V : Type u} {E : Type v} [inst._@.IntervalLaw.1826262484._hygCtx._hyg.10 : Fintype E]
+    [inst._@.IntervalLaw.1826262484._hygCtx._hyg.13 : DecidableEq V],
+  (E → V) → (E → V) → (V → Real) → Sort 0 :=
+  fun {V : Type u} {E : Type v} [inst._@.IntervalLaw.1826262484._hygCtx._hyg.10 : Fintype E]
+    [inst._@.IntervalLaw.1826262484._hygCtx._hyg.13 : DecidableEq V] (lo hi : E → V) (d : V → Real) =>
+  Exists
+    (fun (p : E → Real) =>
+    And (forall (e : E), LE.le (OfNat.ofNat 0) (p e))
+      (forall (x : V), Eq (d x) (Finset.sum Finset.univ (fun (e : E) => HMul.hMul (p e) (Flux.edge lo hi e x)))))
+
+def Flux.edge.{u v} :
+  forall {A : Type u} {E : Type v} [inst._@.Alternative.3615991873._hygCtx._hyg.7 : DecidableEq A],
+  (E → A) → (E → A) → E → A → Real :=
+  fun {A : Type u} {E : Type v} [inst._@.Alternative.3615991873._hygCtx._hyg.7 : DecidableEq A] (lo hi : E → A)
+    (e : E) (a : A) =>
+  HSub.hSub (ite (Eq (lo e) a) (OfNat.ofNat 1) (OfNat.ofNat 0)) (ite (Eq (hi e) a) (OfNat.ofNat 1) (OfNat.ofNat 0))
+
+def Tasks.taskRank :
+  forall {A : Type 0} [inst._@.BridgeAllSchedules.638092017._hygCtx._hyg.3 : PartialOrder A]
+    [inst._@.BridgeAllSchedules.638092017._hygCtx._hyg.6 : Fintype A],
+  DownSet A → Nat :=
+  fun {A : Type 0} [inst._@.BridgeAllSchedules.638092017._hygCtx._hyg.3 : PartialOrder A]
+    [inst._@.BridgeAllSchedules.638092017._hygCtx._hyg.6 : Fintype A] (s : DownSet A) =>
+  Finset.card (Finset.filter (fun (a : A) => Membership.mem s a) Finset.univ)
+
+def Tasks.Chains (A : Type 0) :
+  forall [inst._@.TaskCriterion.1322853827._hygCtx._hyg.3 : PartialOrder A], Sort 0 :=
+  fun [inst._@.TaskCriterion.1322853827._hygCtx._hyg.3 : PartialOrder A] =>
+  Equivalence (fun (a b : A) => Or (LE.le a b) (LE.le b a))
+
+def DownSet (A : Type 0) : forall [inst._@.TaskSpace.3317948800._hygCtx._hyg.3 : LE A], Type 0 :=
+  fun [inst._@.TaskSpace.3317948800._hygCtx._hyg.3 : LE A] => LowerSet A
+
+def Tickets.Deck.Space.peak :
+  forall {P : Type 0} [inst._@.UniformCost.1960387191._hygCtx._hyg.4 : PartialOrder P]
+    [inst._@.UniformCost.1960387191._hygCtx._hyg.10 : Fintype P],
+  (P → Nat) → Nat → (forall (X : Type 0) [inst._@.UniformCost.1960387191._hygCtx._hyg.25 : Fintype X],
+  Nat) :=
+  fun {P : Type 0} [inst._@.UniformCost.1960387191._hygCtx._hyg.4 : PartialOrder P]
+    [inst._@.UniformCost.1960387191._hygCtx._hyg.10 : Fintype P] (rank : P → Nat) (r : Nat) (X : Type 0)
+    [inst._@.UniformCost.1960387191._hygCtx._hyg.25 : Fintype X] =>
+  History.largest r (Tickets.Deck.Space.total rank)
+
+def Tickets.Deck.Space.total :
+  forall {P X : Type 0} [inst._@.DeckAnchor.427846254._hygCtx._hyg.27 : Fintype X],
+  (P → Nat) → (X → P) → Nat :=
+  fun {P X : Type 0} [inst._@.DeckAnchor.427846254._hygCtx._hyg.27 : Fintype X] (rank : P → Nat) (u : X → P) =>
+  Finset.sum Finset.univ (fun (x : X) => rank (u x))
+
+def History.minimum.{u} (r : Nat) (X : Type u) :
+  forall [inst._@.Extrema.3665597661._hygCtx._hyg.13 : PartialOrder X], Nat :=
+  fun [inst._@.Extrema.3665597661._hygCtx._hyg.13 : PartialOrder X] =>
+  InfSet.sInf
+    (Set.ofPred
+      (fun (m : Nat) =>
+      Exists (fun (F : Finset (Finset X)) => And (FlagWords.StrictCover r F) (Eq (Finset.card F) m))))
+
+def History.largest.{u} :
+  forall {X : Type u} [inst._@.Extrema.323834817._hygCtx._hyg.3 : PartialOrder X]
+    [inst._@.Extrema.323834817._hygCtx._hyg.9 : Fintype X],
+  Nat → (X → Nat) → Nat :=
+  fun {X : Type u} [inst._@.Extrema.323834817._hygCtx._hyg.3 : PartialOrder X]
+    [inst._@.Extrema.323834817._hygCtx._hyg.9 : Fintype X] (r : Nat) (rank : X → Nat) =>
+  Finset.sup Finset.univ (fun (x : Fin r → X) => Finset.card (History.layer rank (Function.comp rank x)))
+
+def History.layer.{u} :
+  forall {X : Type u} [inst._@.Extrema.1720036347._hygCtx._hyg.3 : PartialOrder X] {r : Nat}
+    [inst._@.Extrema.1720036347._hygCtx._hyg.9 : Fintype X],
+  (X → Nat) → (Fin r → Nat) → Finset (Fin r → X) :=
+  fun {X : Type u} [inst._@.Extrema.1720036347._hygCtx._hyg.3 : PartialOrder X] {r : Nat}
+    [inst._@.Extrema.1720036347._hygCtx._hyg.9 : Fintype X] (rank : X → Nat) (m : Fin r → Nat) =>
+  Finset.filter (fun (x : Fin r → X) => And (StrictMono x) (forall (j : Fin r), Eq (rank (x j)) (m j)))
+    Finset.univ
+
+def FlagWords.StrictCover.{u} :
+  forall {X : Type u} [inst._@.FlagWords.3767859613._hygCtx._hyg.10 : PartialOrder X],
+  Nat → Finset (Finset X) → Sort 0 :=
+  fun {X : Type u} [inst._@.FlagWords.3767859613._hygCtx._hyg.10 : PartialOrder X] (r : Nat)
+    (F : Finset (Finset X)) =>
+  And (forall (C : Finset X), Membership.mem F C → FlagWords.Chain C)
+    (forall (x : FlagWords.StrictFlag r X),
+    Exists
+      (fun (C : Finset X) => And (Membership.mem F C) (forall (j : Fin r), Membership.mem C (Subtype.val x j))))
+
+def FlagWords.StrictFlag.{u} (r : Nat) (X : Type u) :
+  forall [inst._@.FlagWords.3941521966._hygCtx._hyg.14 : PartialOrder X], Sort (max 1 (u+1)) :=
+  fun [inst._@.FlagWords.3941521966._hygCtx._hyg.14 : PartialOrder X] =>
+  Subtype (fun (x : Fin r → X) => StrictMono x)
+
+def FlagWords.Chain.{u} :
+  forall {X : Type u} [inst._@.FlagWords.4227570143._hygCtx._hyg.10 : PartialOrder X], Finset X → Sort 0 :=
+  fun {X : Type u} [inst._@.FlagWords.4227570143._hygCtx._hyg.10 : PartialOrder X] (C : Finset X) =>
+  forall (x : X),
+  Membership.mem C x → (forall (y : X),
+  Membership.mem C y → Or (LE.le x y) (LE.le y x))
+
+theorem Review.classified : Review.classification := _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

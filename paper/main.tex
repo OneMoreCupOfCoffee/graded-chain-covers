@@ -1,0 +1,556 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,top=0.97in,bottom=0.94in,left=1in,right=1in,headheight=14pt,headsep=14pt,footskip=29pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,booktabs}
+\definecolor{ink}{HTML}{102E50}
+\definecolor{accent}{HTML}{175379}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,pdfauthor={Nicholas Beauchamp},pdftitle={Chain covers in powers of finite graded posets}]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000\raggedbottom
+\makeatletter
+\def\ps@dossier{\def\@oddhead{\sffamily\footnotesize\color{ink}\textbf{BEAUCHAMP}\ \ / \ \ CLASSIFICATION\hfill PREPRINT\ \ \textbar\ \ 18 DEC 2026}%
+\def\@oddfoot{\sffamily\footnotesize\color{ink}Combinatorics\hfill \thepage}%
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.3ex plus -0.4ex minus -0.2ex}{0.7ex}{\normalfont\large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-1.7ex plus -0.3ex minus -0.2ex}{0.5ex}{\normalfont\normalsize\bfseries\color{accent}}}
+\makeatother
+\pagestyle{dossier}
+\newcommand{\heading}[1]{{\color{ink}\LARGE\bfseries #1\par}\vspace{2pt}}
+\newcommand{\lab}[1]{{\small\sffamily\bfseries\color{accent}#1}}
+\newcommand{\file}[1]{{\small\ttfamily\detokenize{#1}}}
+\begin{document}
+\heading{Chain covers in powers of finite graded posets}
+{\large Nicholas Beauchamp}\hfill {\sffamily\small 18 December 2026}\par
+{\small\href{https://orcid.org/0009-0003-4940-3863}{ORCID 0009-0003-4940-3863}}\par\smallskip
+
+\textbf{Abstract.}
+How many chains in \(P^n\) suffice to contain every strict \(r\)-term chain?
+Each selected chain can contain at most one such flag with a given sequence of ranks. For a fixed nontrivial finite bounded graded poset \(P\) and fixed \(r\ge2\), we prove that the largest count at a single rank profile is asymptotically sufficient exactly when certain intervals of \(P\) admit nonnegative flows. For \(r=2\) it suffices to test the principal ideals and filters. For \(r\ge3\) the test covers all intervals. Failure forces a fixed proportional excess even for fractional covers. When \(P\) is the lattice of ideals of a task order, the criterion holds exactly for disjoint unions of task chains.
+
+\vspace{4pt}{\color{ink}\hrule height 0.55pt}\vspace{3pt}
+\section*{Why simultaneous coverage matters}
+
+Consider three tasks \(A,B,C\). The orders \(ABC,BCA,CAB\) visit every possible set of completed tasks. Each singleton and each pair occurs exactly once. Yet suppose the first observation is \(\{A\}\) and the second is \(\{A,C\}\). Only \(ABC\) starts with \(A\), and its second task is \(B\). The two observations together rule out all three orders.
+
+At prescribed observation sizes, distinct sequences require different histories. How many histories suffice to witness every legal sequence, simultaneously for \emph{all} choices of sizes?
+
+\section*{The classification}
+
+Let \(P\) be a nontrivial finite poset with least element \(\bot\) and greatest element \(\top\). Write \(x\lessdot y\) if \(x<y\) with no element strictly between them. Fix a rank \(\rho:P\to\mathbb N\) with \(\rho(y)=\rho(x)+1\) whenever \(x\lessdot y\). For a finite set \(X\) of \(n\) sites, order \(P^X\) coordinatewise and use total rank \(\rho_X(u)=\sum_{i\in X}\rho(u_i)\).
+
+Fix \(r\ge2\). A \emph{flag}, also called a request, consists of \(r\) product states
+\(u^1<\cdots<u^r\). The bottom and top states are allowed. Individual coordinates may repeat. For instance, \((0,0)<(1,0)\) is a flag in the binary square. The \emph{profile} of a flag is the vector \((\rho_X(u^1),\ldots,\rho_X(u^r))\).
+Write \(M_X\) for the maximum number of flags at any one profile and \(N_X\) for the least size of a family \(\mathcal C\) of chains in \(P^X\) satisfying
+\[
+ \forall\,u^1<\cdots<u^r\quad \exists\,C\in\mathcal C\quad
+ \forall\,j\in\{1,\ldots,r\}\quad u^j\in C .
+\]
+One may extend all the chains to maximal chains without increasing their number. A chain contains at most one point of each rank, so \(N_X\ge M_X\).
+
+\textbf{Interval test.} Send nonnegative real flows down the cover edges within \([a,b]\). The test asks for a flow satisfying
+\begin{equation}\label{eq:net}
+ \operatorname{inflow}(x)-\operatorname{outflow}(x)
+   =\rho(a)+\rho(b)-2\rho(x) \qquad (a\le x\le b).
+\end{equation}
+For \(r=2\) test every interval with \(a=\bot\) or \(b=\top\). For \(r\ge3\) test every interval. Each interval may use its own flow.
+
+\textbf{Theorem.} For fixed \(P,\rho,r\) as above,
+\[
+ \lim_{|X|\to\infty}\frac{N_X}{M_X}=1
+ \quad\Longleftrightarrow\quad
+ \text{every required interval passes the test}.
+\]
+More precisely, when the tests pass, for each \(\epsilon>0\) all sufficiently large finite \(X\) satisfy \(0<M_X\le N_X\le(1+\epsilon)M_X\). If any test fails, there exists \(\epsilon_0>0\) such that for all sufficiently large finite \(X\),
+\[
+ 0<(1+\epsilon_0)M_X\le N_X^{\mathrm{frac}}\le N_X.
+\]
+Here the fractional minimum assigns nonnegative weights to chains and minimizes their sum, subject to total weight at least one on the chains containing each flag.
+
+\textbf{Task orders.} Let \(Q\) be a fixed nonempty finite poset of tasks ordered by prerequisite. Let \(P=J(Q)\) be its lattice of down-sets, ranked by cardinality. The limit is one exactly when \(Q\) is a disjoint union of chains. If two incomparable tasks have a common predecessor or successor, the lower bound with a positive gap already holds for flags from just two profiles that differ at any one prescribed checkpoint.
+
+For example, require both \(A\) and \(B\) before \(C\). The five down-sets have sizes \(0,1,1,2,3\). The right side of~\eqref{eq:net} on the whole interval sums to \(5\cdot3-2\cdot7=1\), while every edge contributes zero to the sum on the left. This single imbalance has a cost bounded away from zero as a proportion of \(M_X\), however many independent copies we take.
+
+\subsection*{The Boolean case and its companion proof}
+
+Take \(P=\{0<1\}\), ranked by its values. Send one unit from \(1\) to \(0\) on the two-point interval and use zero flow on singletons. Identify each product state with its set of ones. Order becomes inclusion, rank becomes cardinality, and each maximal chain lists the successive initial sets of a permutation of \(X\). Thus \(N_X=N(n,r)\) in Nagy and Patk\'os~\cite[Definition 1.1]{np}.
+
+For profile \(k_1<\cdots<k_r\), split \(X\) into the first observed set, each successive difference, and the final complement. The ordered blocks determine the flag and have sizes
+\[
+ d_0=k_1,\quad d_i=k_{i+1}-k_i\ (1\le i<r),\quad d_r=n-k_r.
+\]
+Only the two end blocks may be empty. The profile therefore contains \(n!/\prod_{i=0}^{r}d_i!\) flags, giving \(M_X=M(n,r)\) of~\cite[Proposition 1.2]{np}. Moving one element from a block of size \(g\) to one of size \(h\le g-2\) multiplies the count by \(g/(h+1)>1\). For \(n\ge r+1\) the balanced sizes are feasible and maximize the count.
+
+Consequently \(N(n,r)=(1+o(1))M(n,r)\) for each fixed \(r\ge2\), the ratio asked for in~\cite[Question 4.1]{np}. Their Theorem 1.4 gives an upper factor of order \(\log n\). The companion paper~\cite{boolean} proves the same fixed-\(r\) conclusion directly, treating coincident row labels in its construction. Here we pass such coincidences to a smaller power in \S3. The two papers share this Boolean result. The identification above is a written argument. This proof gives no rate of convergence or result uniform in growing \(r\).
+
+\subsection*{Related work and proof strategy}
+
+Engel and Kuzjurin studied families meeting each chain in at most \(h\) points~\cite{ek84} and compared width with largest level size~\cite{ek85}. Width governs the number of chains needed to cover points by Dilworth's theorem. The opening example illustrates the additional requirement for flags. Optimal rank representations, variance and flow methods in this setting have precedents in Engel~\cite{engel,book}. Our question asks when a family covering whole flags can attain the profile bound asymptotically. We make no claim of priority.
+
+We first translate the interval equations into distributions of local moves. Sections 1--8 use these moves to build an integer cover. Section 9 constructs a large incompatible family when the distributions fail to exist. Sections 10 and 11 give the task criterion and a poset for which two and three observations give different answers.
+
+The proof is computer-assisted. We give the argument and the estimates below, using the accompanying Lean development for the detailed finite construction, probability bounds and rounding in \S2 and the inverse estimate in \S8. Blue names identify modules in the proof supplement. The final formal statement and the extent of the checks are described after \S11.
+
+\section*{The local calculation behind both directions}
+
+At one site we observe a weakly increasing \(r\)-tuple \(x=(x_1,\ldots,x_r)\) in \(P\). Let \(W\) be the alphabet of all these tuples and put \(R_i(x)=\rho(x_i)\). At checkpoint \(j\) a legal move \(x\to y\) raises \(x_j\) by a cover, leaving every other entry unchanged and the resulting tuple in \(W\). Write \(\delta_x\) for the unit mass at \(x\).
+
+Consider the counting inner product on \(\mathbb R^W\). The constant function \(\mathbf 1\) and the \(R_i\) are linearly independent. Indeed, for any \(i\) and any cover we can place its lower endpoint before \(i\), its upper endpoint after \(i\), and vary the \(i\)th entry between them. Subtraction isolates the coefficient of \(R_i\). Thus in the span of these functions there is a unique \(d_j\) satisfying
+\begin{equation}\label{eq:dual}
+ \langle d_j,\mathbf 1\rangle=0,\qquad
+ \langle d_j,R_i\rangle=-\mathbf 1_{\{i=j\}} .
+\end{equation}
+
+\textbf{Local lemma.} The vector \(d_j\) is a convex combination of the reverse displacements \(\delta_x-\delta_y\) of legal moves at \(j\) if and only if every interval exposed at \(j\) passes~\eqref{eq:net}. An interval is exposed by fixing all entries except \(j\) and taking the possible values of \(x_j\).
+
+\textit{Proof.} Each such fiber is the interval between the two neighboring entries. Use \(x_0=\bot\) and \(x_{r+1}=\top\), with the corresponding constant ranks. Assume the convex combination exists. Each move stays in one fiber, so \(d_j\) sums to zero there. Put \(v=\lVert d_j\rVert^2>0\). Taking the inner product of \(d_j\) with its own affine expansion and using~\eqref{eq:dual} shows that the coefficient of \(R_j\) is \(-v\). Hence
+\[
+ F=d_j-\tfrac v2(R_{j-1}+R_{j+1}-2R_j)
+\]
+is constant on each fiber. It vanishes on singleton and two-element fibers, since the parenthesis also sums to zero on each of these.
+
+To see that \(F\) vanishes everywhere, fix \(i\ne j\) and use the two tuples from the independence argument. If \(j=1\), choose a cover starting at the bottom. If \(j=r\), choose one ending at the top. For internal \(j\) any cover works. In both tuples the \(j\)-fiber is a singleton or a cover. Subtraction shows that the coefficient of \(R_i\) in \(F\) is zero. The coefficient of \(R_j\) was already zero, so the remaining constant also vanishes. The assumption \(r\ge2\) allows the endpoint choices here.
+
+Reverse each move and multiply its probability by \(2/v\). The identity \(F=0\) gives~\eqref{eq:net} on each fiber. Conversely, put a feasible flow on every fiber and normalize by the sum of their edge weights. This sum is positive because some fiber is a cover. The resulting mean reverse displacement is affine in the ranks by~\eqref{eq:net} and satisfies~\eqref{eq:dual} since every move changes exactly one rank by one. Uniqueness gives \(d_j\). \hfill\(\square\)
+
+At \(j=1\) the fibers are precisely the lower intervals \([\bot,b]\), and at \(j=r\) they are the upper intervals \([a,\top]\). At an internal checkpoint we can hold the preceding entries at \(a\) and the following entries at \(b\), exposing any interval. This explains the distinction between two and three observations. The formal equivalence is in \textcolor{accent}{Criterion}.
+
+\section*{1. Why keep the checkpoint labels?}
+
+Write \(q=|W|\). A word in \(W^X\) describes \(r\) weakly increasing product states, obtained by reading the letters across the sites one checkpoint at a time. Tag each state with its checkpoint and order these pairs by both coordinates. Write \(T_X\) for the minimum number of tagged chains such that each word has all its tagged states in one chain. Removing tags and restricting to strict flags gives
+\[
+                   M_X\le N_X\le T_X .
+\]
+
+On one binary site the histories \(00\) and \(11\) fit the same unlabelled chain. Append a second site with history \(01\) to both. The late state \((0,1)\) of the first history and the early state \((1,0)\) of the second are now incomparable. A tagged chain forbids the original grouping. It remains valid after any fixed weak history is appended. See \textcolor{accent}{RestrictBundle}, \textcolor{accent}{RestrictFamily}, \textcolor{accent}{Tagged} and \textcolor{accent}{TaggedCost}.
+
+\section*{2. One random experiment for all the flags}
+
+The upper bound will cover most words together and deal separately with the exceptions. We describe the finite covering lemma used for the first part. A \emph{cut} is a checkpoint \(j\). A \emph{band} is one of \(2K\) consecutive ranges of \(w+1\) possible ranks at that cut, measured relative to a fixed central profile \(\ell\). The slots are the pairs \((j,t)\) with \(-K\le t<K\).
+
+By the local lemma each cut has a distribution on legal moves with mean reverse displacement \(d_j\). We can take rational weights. Indeed, the Gram system~\eqref{eq:dual} is rational, and the convex combination can be chosen with affinely independent support by removing dependencies. On that support the weights solve a rational linear system uniquely. Clearing denominators gives a list of \(D\) moves per cut, with repetitions allowed and a common \(D>0\). We call a list entry a ticket and the collection of lists a deck. Sampling a ticket uniformly realizes the required mean (\textcolor{accent}{SignedTickets}, \textcolor{accent}{DeckAffine}).
+
+\textbf{Layout.} Set aside \(B\) ordinary rows of \(b\) sites each. Use a finite additive abelian group \(H\) with \(|H|=BDS\), where \(S\) is the number of seeds for the chain partitions described below. For each cut and each \(h\in H\) set aside a marker row of \(m\) sites with name \(h\). Take these rows and the ordinary rows pairwise disjoint. The remaining sites stay fixed during a draw. Assign \(\nu_i=h\) on a marker row named \(h\), and zero elsewhere. For a word \(y\), at cut \(j\) read
+\[
+  \left(\sum_{i\in X} R_j(y_i),\quad \sum_{i\in X}R_j(y_i)\nu_i\right)
+   \in\mathbb Z\times H .
+\]
+Subtract \(\ell_j\) from the first component and divide by \(w+1\) with remainder in \([0,w]\). The quotient selects the slot. The second component identifies an ordinary row, a ticket and a seed via a fixed bijection at cut \(j\). A legal upward move on a marker site raises the first component by one and adds the marker name to the second, leaving other cuts unchanged.
+
+Call a word \emph{qualifying} if its slots lie in the stated range, its \(r\) decoded ordinary rows are distinct, and it satisfies the numerical controls of \S\S7--8. These controls bound counts of available letters, deviations of rank sums, and errors in a likelihood estimate. Their full definition is \file{Control} in \textcolor{accent}{Qualify}.
+
+\textbf{Finite covering lemma} (\file{Prepared.tagged_cover} in \textcolor{accent}{Tagged}).
+Fix \(r,K\ge1\) and \(\varepsilon>0\). There is a \(\kappa>0\), depending only on \((2K)^r\) and \(\varepsilon\), with the following property. Use the layout above with \(2rK\le B\), the partitions of \textcolor{accent}{WindowTable}, and a strictly increasing attained central profile \(\ell\). For a positive integer \(L\) with \(K/L\le\kappa\) and \(0\le e\le1\), one family of at most
+\[
+                       (1+\varepsilon)(1+e)M_X
+\]
+tagged chains covers all qualifying words. Here \(L\) is the reserve of sites required in the marker lists, and \(e\) is the allowed error in the controls.
+
+\subsection*{How the finite proof works}
+
+\textbf{Moving inside a band.} A ticket specifies a lower and an upper letter. Freeze all other letters on its row. The subset of active sites carrying the upper letter is now a point of a Boolean lattice. The band restricts its size to an interval. For each seed, partition this interval of levels into chains indexed by the largest level. The finite flow and matching argument in \textcolor{accent}{WindowTable} controls how often each endpoint occurs in the enclosing chains. The fraction of seeds lost at a boundary is at most \(1/S\).
+
+\textbf{Sampling.} Start on the layer of words at profile \(\ell\), of size \(A\) with \(1\le A\le M_X\). Use distinct ordinary rows for the \(2rK\) slots, with tickets, seeds, Boolean chain pieces and ordered marker lists. A move on a marker row changes the decoded label between consecutive bands. A draw can serve many different words. Within each checkpoint the states so obtained are nested, and each earlier state is less than or equal to each later state (\textcolor{accent}{PhysicalOrder}). They therefore lie on one tagged chain.
+
+\textbf{The probability of reaching a word.} Now fix a qualifying word and trace the experiment backwards from it. The description of the slots as current, crossed or untouched depends on this word. Reindexing these slots preserves the sampling weights, so the same experiment serves every word. The inverse count in \textcolor{accent}{ReadMass} sums over the possible starts. The alignment of the central profile with the decoded label is checked in \textcolor{accent}{AlignAnchor}. The available rows are sampled without replacement. Keeping this dependence in the inverse count is the purpose of the estimate in \S8. The controls imply a hit probability at least \(1/D_*\) with \(D_*=(1+e)A\) (\textcolor{accent}{Measured}, \textcolor{accent}{Empirical}, \textcolor{accent}{Qualify}).
+
+\textbf{From probabilities to a family.} Each draw has at most \((2K)^r\) possible addresses, one slot choice per checkpoint. Call two targets colliding if some draw hits them at the same address. In that case every draw hitting one serves the other on its tagged chain. Take a maximal collection of pairwise noncolliding representatives. Covering the representatives suffices by maximality (\textcolor{accent}{TileSight}, \textcolor{accent}{Representatives}). Distinct addresses differ in a count of visits to a marker group. Conditional on the representative with the smaller count being hit, a further required visit has probability at most \(K/L\). Representatives at the same address cannot be hit together. Hence for two distinct representatives the joint hit probability is at most \(K/L\) times one of the two individual probabilities.
+
+Assign any missing probability mass to a draw with no hits. Retain each representative hit with probability \(1/(D_*p)\) when its individual hit probability is \(p\), independently given the draw. Now every marginal is \(1/D_*\) and each pair probability is at most \(\kappa/D_*\). This thinning can only reduce the number of hits in a draw. The finite rounding theorem \textcolor{accent}{Nibble} for sets of size at most \((2K)^r\) gives at most \((1+\varepsilon)D_*\) draws covering all representatives. Taking their tagged chains covers the original targets. The formal assembly is in \textcolor{accent}{CommonAtlas}, \textcolor{accent}{SingleLibrary} and \textcolor{accent}{Tagged}.
+
+\section*{3. The recurrence and its two remainders}
+
+For marker set \(Y\) of size \(u\), put \(Z=X\setminus Y\) and \(\lambda_B=1-(B)_r/B^r\), where \((B)_r\) counts injections. Independently translating the \(B\) row names at each cut gives every ordered row tuple equally often for a fixed marker word. Averaging gives a single choice of translations with at most \(\lambda_B q^u\) marker words for which two cuts select the same row. Every such word can be inserted into a tagged library on \(Z\). The repair argument (\textcolor{accent}{Repair}) and recurrence (\textcolor{accent}{Recurrence}) give
+\[
+ T_X \ \le\ (1+\varepsilon)(1+e)M_X+
+          \lambda_B q^u T_Z + E_X,\qquad
+ \lambda_B\le \binom{r}{2}/B.
+\]
+Here \(E_X\) is the least tagged cost on the unqualified words with distinct decoded rows after the translation. The recurrence applies to the layout and central profile of the finite covering lemma. To use it we must control both exceptions on the scale of \(M_X\).
+
+A rectangle has a low and a high state at every cut. The high state at one cut lies below or equals the low state at every later cut. At cut \(j\), a subset of \(f_j\) allowed sites chooses high, and its size belongs to an interval \(I_j\). Other sites use low. The rectangle costs at most
+\[
+                    \prod_j \max_{k\in I_j}\binom{f_j}{k}.
+\]
+Partition each interval by the table and combine one piece per cut. Conversely, if every allowed change strictly increases its value, the combinations at the peak sizes are mutually incompatible as tagged requests. The formula is exact for the full rectangle under that condition. See \textcolor{accent}{Rectangle} and \textcolor{accent}{Envelope}. Different rectangles may overlap.
+
+The key saving is to recognize failure from just part of a word. Suppose failure implies either a bad restriction to one part or a bad restriction to the other. For each bad restriction, freeze it, then cover all words on the other sites by rectangles. The lifting proof (\textcolor{accent}{LiftBox}) and two-part lemma (\textcolor{accent}{TwoHalves}) charge the sum of these two products. The two costs may overcount words bad on both restrictions, which is harmless for the upper bound.
+
+Taking \(\varepsilon=e\le1/2\), it now suffices to show \(E_X\le eM_X\) by such rectangles uniformly over row translations, and \(\lambda_B q^u M_Z\le e M_X\) with \(0<M_Z\) and \(|Z|<n\). Set \(D_X=T_X/M_X\) when \(M_X>0\) and zero otherwise. For large \(X\) it satisfies
+\[
+                        D_X\le1+4e+eD_Z.
+\]
+First use \(e=1/2\) for a uniform bound on all ratios, handling finitely many small sizes by the one-chain-per-word bound. Then use arbitrarily small \(e\). The argument is in \textcolor{accent}{Contract}, \textcolor{accent}{UniformCost} and \textcolor{accent}{RatioLimit}. We now verify the hypotheses of this contraction.
+
+\section*{4. The two counting scales}
+
+Throughout this section and the rest of the proof, constants can depend on \(P,r\) and the fixed deck. Constants with subscript \(T\) can also depend on the chosen tail threshold. For the counting estimates we use independent uniform letters without conditioning. The inverse sampling law is a different distribution.
+
+\textbf{A lower bound on the largest profile.} Let \(\mu_j\) be the uniform mean of \(R_j\). Successive means are strictly increasing. For example the letter which is bottom through cut \(j\) and top thereafter witnesses a strict increase, and no letter decreases. At \(d\) sites, the variance of each rank sum is at most \(C d\). By Chebyshev and a union bound, at least half the words are within \(C_1\sqrt d\) of all their mean ranks for a fixed sufficiently large \(C_1\). For large \(d\) those rank vectors are strictly increasing. There are at most \((2C_1\sqrt d+2)^r\) such vectors. Transposition is one-to-one, so
+\[
+                   M_d\ge c_0 q^d d^{-r/2}
+\]
+for some \(c_0>0\). We write \(M_d\) for any site set of that size. A relabelling is a bijection of both words and profiles.
+
+\textbf{A rectangular cover for all words on \(d\) sites.} Split sites as evenly as possible into \(r\) groups of sizes \(g_j\). Fix two letters in each group that agree except at its own cut and are comparable there. For this counting argument they need not differ by a cover. For each word record which sites use that pair and freeze the letters of all other sites. The resulting classes are disjoint. With \(f_j\) active sites in group \(j\), each class is a rectangle with full intervals \([0,f_j]\). For every frozen entry take the two endpoints equal, including the other cuts at an active site. At any given site only one cut can vary. For \(j<k\), the largest value at \(j\) and the smallest at \(k\) occur together in an allowed letter, proving the cross inequality.
+
+A class contains \(\prod_j 2^{f_j}\) words. Its cost divided by its size is at most \(\prod_j(f_j+1)^{-1/2}\). Indeed \((f+1)\binom{f}{k}^2\le4^f\), by the central binomial recurrence. Averaging the ratio over words exactly sums the costs divided by \(q^d\). The \(f_j\) are independent binomial counts with parameters \(g_j,2/q\). Writing \(p=2/q\), Cauchy--Schwarz and the binomial theorem give
+\[
+ \mathbb E(f_j+1)^{-1/2}\le\sqrt{\mathbb E(1/(f_j+1))}
+ =\sqrt{\frac{1-(1-p)^{g_j+1}}{p(g_j+1)}} .
+\]
+The square bound and underlying finite sum are checked in Lean (\textcolor{accent}{BinomialPeak}). Since \(g_j+1\ge d/r\), the sum of costs is at most
+\[
+                U(d)=q^d(qr/(2d))^{r/2},\qquad d\ge1.
+\]
+In particular \(M_d\le U(d)\). \textcolor{accent}{FreeBoxes} supplies the partition using bottom and top at the selected cut. \textcolor{accent}{BoxAverage} averages the costs. \textcolor{accent}{PeakLower} and \textcolor{accent}{ScaleTheorem} together give \(M_n\le N_n\le T_n\), all three of order \(q^n n^{-r/2}\) even without the tests.
+
+\textbf{Localizing a rare event.} The proof uses the looser constant \(\alpha_*=(3rq)^{r/2}\). If a bad restriction occurs on a fraction \(p\) of the words on one side, freezing that restriction and covering the remaining \(d\ge n/3\) sites costs at most \(p q^{n-d}U(d)\le p\alpha_*M_n/c_0\). Put \(\zeta=ec_0/(2(\alpha_*+1))\). Two halves with bad fractions at most \(\zeta\) cost at most \(eM_n\) in total. Likewise \(\lambda_B\le\zeta\) and \(|Z|\ge n/3\) suffice for the collision term. A union bound suffices for the two bad events. \textcolor{accent}{RareLimit} carries these estimates into the recurrence.
+
+\section*{5. Choosing the parameters for every sufficiently large size}
+
+Fix \(0<e\le1/2\). Fix the deck. Choose a large positive integer \(T\) for the rank tails. Next take a sufficiently large positive integer \(s\), and set
+\[
+ K=s^{128},\qquad B=s^{160},\qquad \lambda=s,\qquad \xi=s^{-48}.
+\]
+There are enough ordinary rows for \(2rK\) slots. With \(K\) fixed, choose the rounding threshold \(\kappa>0\) in \S2. Pick a positive reserve \(L\), seed count \(S\) and tolerance \(\delta\) so that
+\[
+ K/L\le\kappa,\quad 2rK/S\le e/8,\quad 0<\delta\le1/4,\quad
+ 4rK\delta\le e/8.
+\]
+Use a finite additive marker group \(H\) of size \(BDS\). Fix the marker row size \(m\) sufficiently large for \S6 and for \(K+L\le m/(2q)\), \(K\le\delta m/q\). All \(u=r|H|m\) marker sites together are now fixed independently of \(n\).
+
+For each sufficiently large \(n\), choose the largest positive integer \(d\) such that
+\[
+ B(s^{48}d)^2+u\le n,\qquad
+ t=s^{48}d,\quad b=t^2,\quad w=2Td,\quad a=n-Bb .
+\]
+Increasing \(d\) by one would violate the inequality. Consequently \(u\le a\le b\) for large \(d\), since \(B s^{96}(2d+1)+u\le s^{96}d^2\) eventually. We also have \(5n\le6Bb\), \(3u\le2n\), and \(T\sqrt n\le Kw\). In particular \(d\) can meet any fixed lower threshold. This is why square rows do not restrict the proof to a subsequence. See \textcolor{accent}{SquareLayout}.
+
+Distribute full copies of the alphabet and a remainder of distinct letters to form a central word. Its rank vector \(\ell\) has \(|\ell_j-n\mu_j|\le C\) for a fixed \(C>0\). It is strictly increasing eventually, and \(2C\le T\sqrt n\). The row sizes fit a prepared grid (\textcolor{accent}{DeckGrid}) with this attained center (\textcolor{accent}{CenterWord}).
+
+\section*{6. Two halves detect every remaining exception}
+
+Write \(U_i\) for the letter count vector of ordinary row \(i\), centered by subtracting \(b/q\) from each coordinate and divided by \(\sqrt b\). Use \(U_0\) for the corresponding vector on all \(a\) residual sites, including markers and unused sites, normalized by \(\sqrt a\). The covariance for a single row is \(\Gamma_{xy}=q^{-1}{\bf1}_{x=y}-q^{-2}\).
+
+Put the first \(\lfloor B/2\rfloor\) whole ordinary rows on the left. Put everything else on the right. Both sides contain at least \(n/3\) sites and at least \(B/3\) ordinary rows. On each side require the following.
+
+\par\hangindent=1.45em\hangafter=1\makebox[1.45em][l]{\color{ink}\textbullet}Each rank sum is within \(T\sqrt n/4\) of its own side's mean.
+\par\hangindent=1.45em\hangafter=1\makebox[1.45em][l]{\color{ink}\textbullet}Every ordinary count vector has maximum absolute entry at most \(s\). The average of \(U_i U_i^\top\) over that side's ordinary rows differs from \(\Gamma\) entrywise by at most \(\xi\).
+\par\hangindent=1.45em\hangafter=1\makebox[1.45em][l]{\color{ink}\textbullet}On the right also impose the same cap on \(U_0\). In every marker row the count of every letter differs from \(m/q\) by at most \(\delta m/q\).
+
+Two passing sides imply the full count caps. The full covariance is a convex combination of the two averages. Each total rank lies within \(T\sqrt n/2+C\le Kw\) of its central rank, so the rank difference is in \([-K(w+1),K(w+1))\). The extra unit in the stride avoids an endpoint ambiguity.
+
+Put \(R_*=\sum_j16\sum_{x\in W}(R_j(x)-\mu_j)^2\). Under independent uniform letters a union bound gives, for either half, the following upper bound on its bad fraction, including a harmless overcharge on the left.
+\[
+ \frac{R_*}{T^2}+(B+1)q\,\frac{2\exp(1)}{\exp(s)}
+ +\frac{3q^2\cdot48\exp(1)}{B\xi^2}
+ +\frac{r|H|q^3}{m\delta^2}.
+\]
+
+\par\hangindent=1.45em\hangafter=1\makebox[1.45em][l]{\textbf{1.}}Sum the variances on each side and apply Chebyshev to each rank.
+\par\hangindent=1.45em\hangafter=1\makebox[1.45em][l]{\textbf{2.}}For a normalized centered indicator sum \(Z\) on a row, independence and \(\exp(x)\le1+x+x^2\) for \(|x|\le1\) give \(\mathbb E\exp(\pm Z)\le\exp(1)\). Apply Markov at both signs for the caps. Also \(\mathbb E Z^4\le48\exp(1)\) by the exponential series for \(|Z|\).
+\par\hangindent=1.45em\hangafter=1\makebox[1.45em][l]{\textbf{3.}}A product of two entries has second moment at most \(48\exp(1)\) by Cauchy--Schwarz. Independence across disjoint rows and Chebyshev give the third term for all \(q^2\) entries.
+\par\hangindent=1.45em\hangafter=1\makebox[1.45em][l]{\textbf{4.}}Marker counts have variance at most \(m\). Apply Chebyshev and sum over \(r|H|q\) tests.
+
+See \textcolor{accent}{BlockTail}, \textcolor{accent}{BlockCov}, \textcolor{accent}{RowsTail} and \textcolor{accent}{ExtraTail}. First choose \(T\), then \(s\), then \(m\) after the other marker parameters. Since \(B\xi^2=s^{64}\), \textcolor{accent}{BillLimit} makes the display and \(\binom{r}{2}/B\) at most \(\zeta\). The two bad sets depend only on their own sites. They work for \textbf{every} translation of row names. All counts are taken before decoding. \textcolor{accent}{UniformHalves} and \textcolor{accent}{GridLimit} reduce the remaining work to qualifying every passing word whose decoded rows are distinct.
+
+\section*{7. From a passing word to the controls}
+
+Take any word in the rank range of \S2 with distinct decoded rows and the global count bounds. The signed coordinates \(t_j\) and offsets \(v_j\) satisfy
+\[
+ R_j(\text{word})=\ell_j+(w+1)t_j+v_j,\qquad
+ -K\le t_j<K,\quad 0\le v_j\le w.
+\]
+The number of fully crossed slots at cut \(j\), with sign, is
+\(c_j=t_j+{\bf1}_{t_j<0}\). In particular band \(-1\) crosses no full ordinary slot. The marker still moves there. See \textcolor{accent}{DeckAffineBounds}. The number \(p\) of crossed slots satisfies \(p\le rK\). Write \(N=B-r\) for the available ordinary rows after deleting the current ones. Thus \(N>0\) and \(2p\le N\) for large \(K\). Write \(p'\) for idle slots, so \(p+p'\le2rK\).
+
+\textbf{Local counts.} Every ordinary letter occurs at least \(b/q-\lambda\sqrt b\) times, eventually at least \(w\). The two active counts sum to at least \(b/q\) and differ by at most \(2\lambda\sqrt b\). Use
+\[
+             \eta=2q(\lambda\sqrt b+w)/b.
+\]
+This implies the midpoint test for every current ticket. Use marker scale \(m/q\). The stock test is already imposed, \(K\le\delta m/q\), and \(K+L\le m/(2q)\) eventually. Both \(\delta\le1/4\) and \(\eta\le1/2\) eventually. The three elementary losses in \textcolor{accent}{Qualify} are
+\[
+ 4rK\delta\le e/8,\quad
+ 2rw\eta=\frac{8Trq}{s^{47}}+\frac{16T^2rq}{s^{96}},\quad
+ (p+p')/S\le e/8 .
+\]
+Each is at most \(e/8\) in the stated order of choices.
+
+\textbf{Residual rank.} In \textcolor{accent}{Empirical}, take the square-root parameter \(\sqrt b\), cap \(\lambda\), \(\gamma=1/q\), \(\rho_0=q/\sqrt b\), \(\theta=w\rho_0\). The real rank functions are \(R_j\). The covariance tolerance after removing arbitrary \(r\) rows can be taken as
+\[
+            \xi'=(B\xi+r(1+\lambda^2))/N=O(K^{-3/8}).
+\]
+Let \(F_{\rm exc}\) be the centered letter-count vector on the removed rows and residual sites together. Its infinity norm is at most \(\lambda(r\sqrt b+\sqrt a)\). With \(\mathcal I\) the available rows, the exact identity is
+\[
+ \sqrt b\left(\sum_{i\in\mathcal I}R_j\cdot U_i-\gamma\theta c_j\right)
+  =\ell_j-n\mu_j+t_j+v_j-w{\bf1}_{t_j<0}-R_j\cdot F_{\rm exc}.
+\]
+This follows by subtracting \(w c_j\) from the centered full rank and then removing \(F_{\rm exc}\). A common bound \(\tau_j\) is therefore
+\[
+   (C+K+w)/t + s(r+1)\sum_{x\in W}|R_j(x)|
+\]
+since \(\sqrt a\le\sqrt b=t\) and \(|v_j-w{\bf1}_{t_j<0}|\le w\). For large \(n\) at fixed \(K\), this is \(O_T(\lambda)\). In particular it is valid for every choice of the removed rows simultaneously. No estimate on a conditional rank distribution is needed. See \textcolor{accent}{AvailableStats}, \textcolor{accent}{ResidualRank}, \textcolor{accent}{BuildEmpirical}, \textcolor{accent}{ScalarChoices} and \textcolor{accent}{BuildControl}.
+
+\section*{8. The remaining injection loss}
+
+To identify the quantity being estimated, invert one fully crossed slot on an available row \(i\). A ticket changes \(w\) sites from a source letter to a destination letter. If their counts in the observed row are \(c_-\) and \(c_+\), respectively, the ratio of the two binomial multiplicities is
+\[
+ \frac{\binom{c_-+c_+}{c_--w}}{\binom{c_-+c_+}{c_-}}
+ =\prod_{k=0}^{w-1}\frac{c_--k}{c_++k+1}.
+\]
+Let \(F_{ai}\) be this ratio averaged over the tickets for crossed slot \(a\). The inverse likelihood factor is the average over injections of the \(p\) slots into the available rows,
+\[
+ \mathcal L=\frac1{(N)_p}\sum_{\sigma:[p]\hookrightarrow\mathcal I}
+                \prod_{a=1}^{p} F_{a,\sigma(a)} .
+\]
+To see the role of the rank functions, let \(V\) be the sum over these slots of \(\theta\) times their mean reverse displacement, with sign determined by the direction of travel. Each summand equals \(\theta d_j\) or \(-\theta d_j\) at its cut \(j\). Thus \(V\) has an expansion in the constant and the \(R_j\), with rank coefficients \(\beta_j\). This allows the residual rank estimates of \S7 to control the linear term in the expansion of the average.
+
+The rates here are uniform in the word. Write \(d_0\) for the positive multiplier of \S5 to free \(d\) for a Taylor estimate. Let \(s=K^{1/128}\). Orders here hold with constants independent of \(K\) once \(n\) is sufficiently large depending on \(K,T,e,\kappa\). In particular \(K=s^{128}\), \(B\asymp s^{160}\), \(\lambda=s\), \(\theta=O_T(s^{-48})\), \(\xi'=O(s^{-48})\), \(p=O(s^{128})\), \(N\asymp s^{160}\). The entries of the fixed deck have bounded affine coefficients. Consequently \textcolor{accent}{DeckAffineBounds} and \textcolor{accent}{DeckAffineLinear} give
+\[
+ |\beta_j|=O_T(\theta K)=O_T(s^{80}),\qquad
+ a_0=O_T(\theta(\lambda+\theta K)/N)=O_T(s^{-128}).
+\]
+If \(s_{kj}\) are the rank slopes of the deck, the linear error bound used for \(a_0\) is \(|\theta|\sum_{k,j}|s_{kj}|(\tau_j+|\gamma\theta|K)/N\). Each summand of \(V\) has one-norm at most \(2\theta\). Thus \(\|V\|_1\le2p\theta=O_T(s^{80})\).
+
+Use the definitions in \textcolor{accent}{RevLog}, \textcolor{accent}{RevTaylor}, \textcolor{accent}{RevTicket}, \textcolor{accent}{RevExperiment} and \textcolor{accent}{RevBalance}. Suppressing the fixed subscript on \(O_T\), set
+\[
+ z=\rho_0\lambda+\rho_0^2\gamma w,\quad G=4wz^2,\quad
+ d=2\theta\lambda,\quad g=\theta^2\gamma.
+\]
+Here \(z=O_T(s^{-47}d_0^{-1})\) and \(G=O_T(s^{-94}d_0^{-1})\). We may therefore require \(G\le s^{-141}\), taking \(n\) large \textbf{after} choosing \(K\). Now \(d=O(s^{-47})\), \(g=O(s^{-96})\), and
+\[
+ \begin{aligned}
+ J&=(d+g+G)^3+G+(g+G)(2d+g+G)/2=O(s^{-141}),\\
+ \mu'&=J+2\theta^2\xi'=O(s^{-141}),\\
+ \alpha&=J+\theta^2(4\lambda^2+2\gamma)/2=O(s^{-94}),\\
+ D'&=2\theta\lambda+\alpha=O(s^{-47}).
+ \end{aligned}
+\]
+Thus \(z\le1/2\), \(d+g+G\le1\), and \(D'\le1/4\). Put \(f=p/N\), \(H'=a_0+\mu'+4fD'\), and \(J'=20((f+D')(D')^2+(H')^2)\). Their orders are \(O(s^{-32}), O(s^{-79}), O(s^{-126})\) respectively. The finite injection inequality (\file{reverse_injection} in \textcolor{accent}{RevBalance}, applied in \textcolor{accent}{RevExperiment}) gives
+\[
+ \log\mathcal L \ \ge\ \frac{\gamma\lVert V\rVert_2^2}{2N}-\mathcal E ,
+\]
+where \(\mathcal E\) is the sum of the following six terms. We can discard the first, nonnegative term on the right.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.08}\begin{tabular}{@{}ll@{}}\toprule
+{}\textbf{Deduction} & \textbf{Order}\\
+\midrule
+{}\(\sum_j|\beta_j|\tau_j/N\) & \(O(s^{-79})\)\\
+{}\(\xi'\|V\|_1^2/(2N)\) & \(O(s^{-48})\)\\
+{}\(p^2\alpha(2D'+\alpha)/(2N)\) & \(O(s^{-45})\)\\
+{}\(p\mu'\) & \(O(s^{-13})\)\\
+{}\(2p(H')^2\) & \(O(s^{-30})\)\\
+{}\(p^2 J'/(2N)\) & \(O(s^{-30})\)\\
+\bottomrule\end{tabular}\end{center}
+
+Their sum is eventually at most \(e/8\), so \(\mathcal L\ge \exp(-e/8)\). This supplies the final injection test without assuming that the displacement is large. Thus every globally passing word with distinct decoded rows has the required controls. Sections 4--6 supply a common pair of bad half-word sets for the remaining words, independent of the relabelling. The rectangle families on the two complementary site sets give exactly the data in \textcolor{accent}{TwoHalves}.
+
+\textcolor{accent}{ExponentCost} replaces \(p\) by \(rK\) and uses absolute coefficient bounds in these six terms. \textcolor{accent}{Growth}, \textcolor{accent}{GrowthLimit}, \textcolor{accent}{CostRates}, \textcolor{accent}{SampleRate} and \textcolor{accent}{FeeRate} formalize estimates of the form \(C s^a d_0^b\) with the quantifiers ``for all sufficiently large \(s\), then for all sufficiently large \(d_0\)''. In particular a strictly negative second exponent allows any fixed target power of \(s\). No simultaneous polynomial threshold is required.
+
+\textcolor{accent}{DeterministicLimit} puts these bounds together. After \(K\) is fixed, the proof works for \textbf{every} positive rounding threshold, then every sufficiently large site set. The contraction of \S3 now gives \(M_X\le N_X\le T_X=(1+o(1))M_X\). The powers of \(s\) measure losses in the construction. They do not give a useful rate in the number of copies \(n\).
+
+\section*{9. Why a failed interval forces excess even for fractional covers}
+
+To see the obstruction, it suffices to find a family of mutually incompatible requests bigger than the largest profile by a fixed fraction. Every chain can serve at most one of them. Thus even nonnegative weights on chains, totaling at least one on the chains through each request, must sum to at least the size of that family.
+
+Fix \(j\) at which the reverse displacement fails the local calculation. A separating linear functional has larger value on \(d_j\) than on any legal reverse move. Add a multiple of \(R_j\) with coefficient strictly between these two bounds. Its value on \(d_j\) stays positive and its value on every legal reverse move becomes negative. Threshold the resulting increasing score on the finite alphabet. Because \(d_j\) has sum zero, at least one threshold indicator \(h\) has positive pairing. For this direction we only need monotonicity at the selected checkpoint.
+
+Transpose a product flag into \(n\) letters from \(W\). Recall that the letters allow local repetitions. A histogram \(c\) specifies how many times each letter occurs. It represents
+\[
+ m(c)=n!/\prod_x c_x!
+\]
+words. Write \(R\) for the matrix whose column at \(x\) lists its ranks. The profile is \(Rc\). When this profile is strictly increasing, every one of those words gives a strict product flag.
+
+We now reset all auxiliary constants. Let \(B_{n,j}\) be the maximum size of an incompatible family supported on at most two profiles differing only at \(j\). We use the following finite conclusion. If an interval fails, the preceding argument supplies a checkpoint \(j\), a binary function \(h\) nondecreasing as entry \(j\) advances with all other entries fixed, and an integer vector \(z\) such that
+\[
+ \mathbf1^\mathsf T z=0,\qquad Rz=-L e_j,\qquad
+ h^\mathsf T z\ge1,\qquad z\in\operatorname{span}(\mathbf1,\text{rows of }R)
+\]
+for some positive integer \(L\). Here \(\mathbf1\) denotes the constant vector and \(e_j\) the \(j\)th coordinate vector. We take \(Z\ge1\) integral with \(|z_x|\le Z\).
+
+Indeed the defining linear system for \(d_j\) has rational coefficients and a unique solution. Clearing denominators gives \(z=Ld_j\). The pairing \(h^\mathsf T z\) is now a positive integer and hence at least one. See \textcolor{accent}{BridgeSchedule} and \textcolor{accent}{BridgeAllSchedules}.
+
+The key use of affineness is that \(z\cdot c\) has \textbf{one value over a whole profile}. Thus one sign of a large translation can be chosen for every central histogram there. Selecting a sign separately for each histogram might require three profiles.
+
+\subsection*{Where the mass lies}
+
+Choose
+\[
+ K=256q^3Z^2,\qquad
+ t=\left\lfloor\sqrt{\lfloor n/K^4\rfloor}\right\rfloor .
+\]
+Take \(n\) so large that \(t\ge338qK^2\) and \(n\ge r\). Then \(K^4t^2\le n\le4K^4t^2\). Let \(u\) be a maximizing profile among \textbf{all weak words}, of size \(M_*\). Certainly \(M_*\ge M_n\).
+
+Retain the histograms at \(u\) whose largest and smallest counts differ by at most \(12K^3t\). Their mass \(G\) is at least \((1-q^2/K^4)M_*\). To prove this, fix an ordered pair with \(c_a-c_b>12K^3t\). Transfer \(D=4K^2t\) letters from \(a\) to \(b\). This injects the whole tail for the chosen pair into one profile of size at most \(M_*\). Its multiplicity increases by at least
+\[
+ \left(\frac{c_a-D}{c_b+D}\right)^D
+ \ge \left(1+\frac{4K^3t}{n}\right)^D\ge K^4 .
+\]
+Here \(c_b+D\le n\). For the last inequality use four blocks of length \(K^2t\) and Bernoulli's inequality. Summing over at most \(q^2\) ordered pairs proves the bound. In particular some histogram survives.
+
+\subsection*{Translate the retained part of the layer}
+
+Take \(p=t\) or \(-t\), choosing one sign so \(p\,z\cdot c\le0\) over all retained \(c\). Let \(d=c+pz\) in this section. Put \(m_0=n/q\). We have
+\[
+ |c_x-m_0|\le12K^3t,\qquad
+ |d_x-m_0|\le13K^3t\le m_0/2 .
+\]
+Both histograms are positive and each total is \(n\). Every pair of successive checkpoints is separated on some letter, so both total profiles are strict. The translation is injective and the new profile is \(u-pL e_j\).
+
+The multiplicities before and after translation satisfy
+\[
+ m(d)\ge(1-E)m(c),\qquad E=\frac{2q^2Z^2}{K^4}.
+\]
+Indeed the increments of \(\log(s!)\) are increasing. Consequently
+\[
+ \log(d_x!)-\log(c_x!)\le(d_x-c_x)\log d_x.
+\]
+The logarithm at \(d_x\) lies between \(\log m_0+(d_x-m_0)/m_0\) and that value minus \(2(d_x-m_0)^2/m_0^2\). Writing \(\Delta_x=d_x-c_x\), we therefore have the upper bound
+\[
+ \Delta_x\left(\log m_0+\frac{c_x-m_0}{m_0}\right)
+ +\frac{\Delta_x^2}{m_0}
+ +\frac{2|\Delta_x|(d_x-m_0)^2}{m_0^2}.
+\]
+The first terms sum to a nonpositive number by zero total change and the chosen sign. The other terms are at most \(2qZ^2/K^4\) per letter, using \(t\ge338qK^2\). Sum and apply \(\log s\le s-1\) to \(s=m(d)/m(c)\). This gives the multiplicity bound.
+
+\subsection*{Two layers and one threshold}
+
+Define the centered score and gain
+\[
+ H(c)=\frac{\sum_x (c_x-m_0)h(x)}{13qK^3t},\qquad
+ g=\frac{1}{13qK^3}.
+\]
+Both scores are in \([-1,1]\) on the selected types. In each translated pair the histogram of lower \(j\)th rank has score higher by at least \(g\), since \(Rz=-Le_j\) and \(h^\mathsf T z\ge1\). If two flags can share a chain, they coincide at the other checkpoints and the lower \(j\)th state is below the higher. Their scores must be in the opposite weak order.
+
+Give the lower profile weight \(\operatorname{clip}(H)\) and the higher profile weight \(\operatorname{clip}(-H)\), where \(\operatorname{clip}(x)=\max(0,\min(2,1+x))\). Pick a threshold uniformly between 0 and 2. Keep the lower flags with \(\operatorname{clip}(H)\) at least the threshold and the higher flags with \(\operatorname{clip}(H)\) strictly below it. The selected family is pairwise incompatible. Some threshold gives at least half the total weight in cardinality. Lean uses finite induction over the attained score levels in place of random sampling.
+
+Each matched pair of histograms contributes at least \((2+g-2E)m(c)\) before thresholding. The weights sum to at least \(2+g\). Only the translated histogram can lose multiplicity, at most \(Em(c)\) flags of weight at most two each. The omitted words have nonnegative weights. Since \(E\le g/8\), \(q^2/K^4\le E\), and \(0<g\le1\), we obtain
+\[
+ B_{n,j}\ge\tfrac12(2+g-2E)G
+ \ge(1+g/8)M_*
+ \ge(1+g/8)M_n .
+\]
+For example \(\varepsilon=1/(104qK^3)\) works from \(n\ge\max(r,K^4(338qK^2)^2)\) onward. The bound is uniform in \(n\) beyond this threshold. The constants were chosen to avoid estimating the absolute peak and give little information on the actual finite gap.
+
+
+\section*{10. Why the prerequisite boundary is exact}
+
+Let \(P=J(Q)\) consist of all prerequisite-closed subsets of \(Q\). A cover adds one task. If all tested intervals have a flow, each lower interval has zero total demand. In fact if just the displacement at one checkpoint is realizable, the same argument applies to the intervals exposed there. Any checkpoint before the last exposes all lower intervals. For the last checkpoint use complements and the reverse order to convert upper intervals to lower ones.
+
+\textbf{A one-sided counting test.} Assume all lower intervals balance. For an ideal \(B\) write \(N(B)\) for the number of ideals inside \(B\). Then
+\[
+ 2\sum_{S\subseteq B,\ S\ \mathrm{ideal}} |S|=|B|N(B).
+\]
+For \(B=\downarrow x\), deleting \(x\) removes only \(B\) itself from the list. Subtract the two identities to get \(N(B)=|B|+1\). The empty ideal and the principal ideals of tasks in \(B\) already exhaust that number. Two incomparable predecessors would generate a nonprincipal ideal. Hence there are no merges.
+
+If a split exists, take a maximal common predecessor \(x\) of incomparable tasks. Select two distinct immediate successors \(y\) and \(z\) toward those tasks. Each has the same strict predecessors \(B=\downarrow x\), since predecessors are linearly ordered. Put \(m=|B|>0\). In \(U=B\cup\{y,z\}\) the list of ideals gains exactly three entries of sizes \(m+1,m+1,m+2\). The two balance equations give
+\[
+ (N(B)+3)(m+2)=m N(B)+6m+8,\qquad 2N(B)=3m+2.
+\]
+Since \(N(B)=m+1\), this would force \(m=0\). Thus there are no splits either. Comparability is then transitive, and its equivalence classes are disjoint chains.
+
+\textbf{The converse is constructive.} In an interval of ideals \([L,U]\) of a disjoint union of chains, pair each state \(S\) and marked missing task \(b\in U\setminus S\) with the larger state obtained by completing \(b\) and its missing predecessors, marking the first new task \(a\) on that chain. In reverse, given \(S^\prime\) with \(a\in S^\prime\setminus L\) marked, remove \(a\) and its completed successors. The last one in this chain is \(b\). These operations are inverse. Route one unit down from each larger state to its partner, along any saturated path. The net inflow at \(S\) is exactly the number of missing tasks minus the number already completed beyond \(L\). This is the required demand. The Lean proof uses the same pairing against all monotone test functions.
+
+Thus for a branching task order the failure occurs at each prescribed checkpoint. The proof above applies there. The finite theorem is in \textcolor{accent}{TaskCriterion} and the resulting bound in \textcolor{accent}{BridgeNecessity}. This completes both directions.
+
+\clearpage
+\section*{11. A third checkpoint can change the answer}
+
+The same poset can have \(N_X/M_X\to1\) for \(r=2\) and a fixed proportional gap for each fixed \(r\ge3\). In the following example the third checkpoint exposes an interval strictly inside the poset.
+
+Each row gives one rank, with upper covers in the same order as its elements. For example, \(d\) is covered by \(f\) and \(h\). Take the reflexive transitive closure of these edges.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.08}\begin{tabular}{@{}lll@{}}\toprule
+{}\textbf{Rank} & \textbf{Elements} & \textbf{Upper covers}\\
+\midrule
+{}0 & 0 & ab\\
+{}1 & a, b & cd, de\\
+{}2 & c, d, e & f, fh, gh\\
+{}3 & f, g, h & i, ij, j\\
+{}4 & i, j & 1, 1\\
+{}5 & 1 & none\\
+\bottomrule\end{tabular}\end{center}
+
+There are 60 intervals, counting singletons. All 23 principal intervals pass. Exactly one of the 60 fails. In \([a,i]=\{a,c,d,f,i\}\) the ranks are \(1,2,2,3,4\). The required net inflows are \(3,1,1,-1,-3\). They sum to 1. Every internal edge contributes equal and opposite amounts at its two ends, so no flow is possible.
+
+Measure height by the number of edges in a longest chain. Height five is the smallest possible height for this distinction in bounded graded posets. At height at most four, any interval avoiding bottom and top has height at most two. Such intervals always pass by placing the required flow along a single saturated path between the endpoints. All intermediate vertices have zero demand. This height argument alone leaves the minimum cardinality open.
+
+\subsection*{Certificates for all the other intervals}
+
+A partition into saturated chains whose endpoint ranks each sum to the sum of the two interval endpoint ranks certifies feasibility. For a chain \(z_0<\dots<z_L\), send \((k+1)(L-k)\) down from \(z_{k+1}\) to \(z_k\), for \(0\le k<L\). The net inflow at \(z_k\) is \(L-2k\), exactly the prescribed value. Unused edges carry zero.
+
+Here is the full list for passing intervals of height at least three. Each string denotes a chain from low to high. Commas separate chains. Intervals of smaller height were handled above.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.08}\begin{tabular}{@{}llll@{}}\toprule
+{}\textbf{Interval} & \textbf{Symmetric chains} & \textbf{Interval} & \textbf{Symmetric chains}\\
+\midrule
+{}[0,f] & 0acf, bd & [0,g] & 0beg\\
+{}[0,h] & 0adh, be & [0,i] & 0acfi, beg, d\\
+{}[0,j] & 0adhj, beg & [0,1] & 0acfi1, bdhj, eg\\
+{}[a,j] & adhj & [a,1] & acfi1, dhj\\
+{}[b,i] & bdfi, eg & [b,j] & bdhj, eg\\
+{}[b,1] & bdfi1, egj, h & [c,1] & cfi1\\
+{}[d,1] & dfi1, hj & [e,1] & egi1, hj\\
+\bottomrule\end{tabular}\end{center}
+
+These certificates verify all tests for \(r=2\). For \(r\ge3\), fixing a preceding entry at \(a\) and a following entry at \(i\) exposes the failing interval. Applying the classification proves the stated distinction. The table and its application to these twelve states are separate from the Lean theorem.
+
+\clearpage
+\section*{Reproducibility and scope}
+
+The \href{https://github.com/OneMoreCupOfCoffee/graded-chain-covers/releases/tag/v1}{version 1 proof supplement} contains the Lean sources, the exported theorem and instructions for reproducing the checks. The project uses Lean 4.34.0 and Mathlib commit \file{5ed2965256430c3649e86755f9576b54eca72435}. After configuring the tools as described in \file{README.md}, run these commands from the extracted proof directory.
+\begingroup\small\begin{verbatim}
+python -B physical/check-criterion.py --check
+python -B physical/criterion/rebuild.py physical/build/replay
+\end{verbatim}\endgroup
+
+\textbf{Formal statement.} The exported theorem \file{Review.classified} in \file{physical/Classified.lean} proves the general and task-order equivalences. The file \file{physical/criterion/readback.txt} records the definitions used in the export. In particular, \file{FlagWords.StrictCover} requires one chain through all the states of each strict flag. \file{History.largest} takes the maximum count over full rank vectors. The quantifiers in \file{Review.RatioOne} keep the base and \(r\) fixed while ranging over all sufficiently large finite site sets. The estimates in \file{DeterministicLimit.lean} supply the hypotheses of \file{PowerCriterion.lean}.
+
+The source build also checks \file{Review.limit_iff}, \file{Review.gap_iff} and \file{Review.branch_iff} in \file{physical/Classification.lean}. These give the sequential limit and the fractional gap statements. The two-profile bounds are proved in \file{physical/BridgeNecessity.lean}. To check these additional conclusions, use the source build. The portable export targets the two ratio equivalences.
+
+\textbf{Local checks.} The record in \file{physical/criterion/checked.json} reports kernel replay of 278 project modules using a local Lean installation and a previously built Mathlib checkout. The 1,151 axiom reports used at most propositional extensionality, classical choice and quotient soundness. Lean4Lean replayed 29,604 additions for the packaged theorem and Nanoda checked 31,223 declarations in its export. These figures count different objects. The checks do not authenticate the external dependencies or settle the correspondence with the published Boolean problem.
+
+\textbf{Finite examples.} The finite checks reproduce the results in \file{physical/criterion-cases.json}. Of 5,231 naturally labelled task orders on one through six tasks, 278 passed, precisely the disjoint unions of chains. The computation also checks 7,664 bounded graded diagrams on two through nine vertices. A further search at heights at least five considers 4,155, 75,483 and 1,917,700 rank-labelled diagrams on 10, 11 and 12 vertices respectively, using necessary balance conditions to discard candidates. Only at 12 vertices did the two-checkpoint tests pass while the three-checkpoint tests failed. The search recorded 576 such labelled diagrams in four isomorphism classes, counting duals separately unless isomorphic. These enumeration results and the certificate table in \S11 lie outside the formal theorem.
+
+The quantity measured here is a number of chains. The theorem gives no estimate of their storage in bits, the time required to find a witness, or the accuracy of predictions from ranks.
+
+\clearpage
+\section*{Contributions and use of AI}
+
+Nicholas Beauchamp directed the investigation of shared representations
+of task histories and the extension of the Boolean covering question.
+He requested formal verification and scrutiny of the correspondence
+between the proof and the intended problem. OpenAI Codex was used
+extensively to formulate and test the interval criterion, devise
+the construction and converse, develop the arguments, implement
+the Lean proofs and finite computations, search the literature, and
+draft and revise this paper. Anthropic Claude provided feedback on
+earlier material in the research programme. This acknowledgement
+does not imply verification of the final classification by Claude.
+Independent reproduction and specialist review remain open.
+
+\begin{thebibliography}{9}
+\bibitem{boolean}
+N.~Beauchamp,
+\href{https://github.com/OneMoreCupOfCoffee/boolean-chain-covers/releases/tag/v1}{Covering fixed-length chains in the Boolean lattice at the balanced bound},
+companion preprint (2026).
+\bibitem{ek84}
+K.~Engel and N.~N.~Kuzjurin,
+\href{https://doi.org/10.1016/0097-3165\%2884\%2990054-2}{An asymptotic formula for the maximum size of an \(h\)-family in products of partially ordered sets},
+\emph{J. Combin. Theory Ser. A} \textbf{37} (1984), 337--347.
+\bibitem{ek85}
+K.~Engel and N.~N.~Kuzjurin,
+\href{https://doi.org/10.1007/BF02579244}{About the ratio of the size of a maximum antichain to the size of a maximum level in finite partially ordered sets},
+\emph{Combinatorica} \textbf{5} (1985), 301--309.
+\bibitem{engel}
+K.~Engel, \href{https://doi.org/10.1016/S0195-6698\%2886\%2980003-8}{Optimal representations of partially ordered sets and a limit Sperner theorem},
+\emph{European J. Combin.} \textbf{7} (1986), 287--302.
+\bibitem{book}
+K.~Engel, \href{https://doi.org/10.1017/CBO9780511574719.008}{Limit theorems and asymptotic estimates},
+in \emph{Sperner Theory}, Cambridge University Press, 1997, Chapter 7, 304--331.
+\bibitem{np}
+Z.~L.~Nagy and B.~Patk\'os, \emph{Chain Covers in the Boolean Lattice},
+\href{https://arxiv.org/abs/2606.29385v2}{arXiv:2606.29385v2} (2026).
+\end{thebibliography}
+\end{document}
